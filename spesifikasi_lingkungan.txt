@@ -1,0 +1,10 @@
+OS: Windows-10-10.0.19045-SP0
+CPU: AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD
+Python: 3.13.7
+flask: 3.1.3
+waitress: 3.0.2
+fastapi: 0.168.3
+uvicorn: 0.58.0
+httpx: 0.28.1
+Sesi: 30; request/sesi: 3000; concurrency: 100; warm-up: 500
+ISI MANUAL: model CPU, RAM, jenis disk (SSD/HDD), aplikasi lain yang ditutup

@@ -1,0 +1,9 @@
+flask
+waitress
+fastapi
+uvicorn
+httpx
+pandas
+scipy
+matplotlib
+openpyxl

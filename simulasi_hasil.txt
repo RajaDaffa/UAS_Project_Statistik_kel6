@@ -1,0 +1,18 @@
+=== A. Rumus manual vs scipy (Welch) ===
+t manual=-0.3237 | scipy=-0.3237 | df manual=49.959 | scipy=49.959
+Cocok
+
+=== B. Simulasi Tipe I: kalau H0 benar, berapa % salah menolak? (target ~ 5%) ===
+Tolak H0 pada 4.86% dari 10000 simulasi (harapan sekitar 5%)
+
+=== C. Simulasi Power: jika selisih sama seperti data, seberapa sering terdeteksi? ===
+Power = 9.04% dengan n=30 per kelompok
+
+=== D. Uji permutasi (tanpa asumsi distribusi) vs Welch ===
+p permutasi = 0.37143 (batas bawah resolusi = 0.00005); p Welch = 3.738e-01
+
+=== E. Bootstrap 95% CI selisih rata-rata ===
+CI bootstrap = [-22.50, 16.65] ms
+
+=== F. Sensitivitas: buang 1 sesi (leave-one-out), apakah keputusan berubah? ===
+p terbesar dari 30 skenario = 4.729e-01 -> keputusan BERUBAH pada beberapa skenario

@@ -1,0 +1,34 @@
+=== 1. VALIDASI DATA ===
+[OK] Jumlah sesi n = 30
+[OK] Tidak ada data kosong (NaN)
+[OK] Semua nilai positif
+[OK] Nomor sesi unik
+[OK] Tidak ada request gagal
+[OK] Hukum Little Flask (latensi x RPS ~ 100, toleransi 25%)
+[OK] Hukum Little FastAPI (latensi x RPS ~ 100, toleransi 25%)
+
+=== 2. STATISTIK DESKRIPTIF & 95% CI ===
+                       n        Mean   Median         SD      Varians     Min       Q1        Q3      IQR    Maks  Skewness        SE  CI95_bawah   CI95_atas Outlier (sesi:nilai)
+Flask Latensi (ms)    30  482.637333  478.475  30.625983   937.950834  436.67   456.38  505.1825  48.8025  546.72  0.632192  5.591514  471.201403  494.073263                    -
+FastAPI Latensi (ms)  30      479.33   467.37  46.847801  2194.716448  412.07  453.655  504.1225  50.4675   595.7  0.777041  8.553199  461.836744  496.823256             16:595.7
+Flask RPS             30      205.95   207.15  12.649976   160.021897   181.3  195.875   217.075     21.2   226.9 -0.431137  2.309559  201.226421  210.673579                    -
+FastAPI RPS           30       208.2    211.9  19.288571   372.048966   166.7    196.6    217.55    20.95   240.3  -0.40927  3.521595  200.997529  215.402471                    -
+
+=== 3. UJI ASUMSI ===
+Shapiro-Wilk Flask   : W=0.931, p=0.0511 -> normal
+Shapiro-Wilk FastAPI : W=0.926, p=0.0393 -> TIDAK normal
+Levene               : F=1.978, p=0.164916 -> varians homogen
+Metode terpilih otomatis: Mann-Whitney U (data tidak normal)
+
+=== 4. UJI HIPOTESIS (alpha=0.05) ===
+H0: mu_FastAPI = mu_Flask | H1: mu_FastAPI < mu_Flask (satu arah kiri)
+Welch   : t=-0.324, df=49.96, t kritis=-1.676, p(satu sisi)=3.738e-01
+Student : t=-0.324, df=58.00, t kritis=-1.672, p(satu sisi)=3.737e-01
+Mann-Whitney: U=407.0, p(satu sisi)=2.649e-01
+KEPUTUSAN (Mann-Whitney U (data tidak normal)): p=2.649e-01 -> GAGAL TOLAK H0
+
+=== 5. DAMPAK PRAKTIS ===
+Selisih rata-rata (FastAPI - Flask) = -3.31 ms; CI95 selisih = [-23.83, 17.22]
+Perubahan latensi = -0.69% ; speedup = 1.01x
+Cohen's d = -0.08  (|d|: 0.2 kecil, 0.5 sedang, 0.8 besar)
+RPS (pendukung): Welch t=0.53, p=2.978e-01; Mann-Whitney p=2.846e-01
